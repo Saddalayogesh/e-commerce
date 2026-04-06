@@ -10,25 +10,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CsvParser {
-    /*
-    method to convert product.csv file
-    into list of product
-
-    method name
-    arugements
-    return type
-    access modifer
-
-     */
     public List<Product> getProductsFromCsv() throws IOException {
         List<Product>products=new ArrayList<>();
         File file = new File("C://products.csv");
         BufferedReader br=new BufferedReader(new FileReader(file));
         br.readLine();
         String productData=br.readLine();
-        while(productData != null){
-            String[] split=productData.split(";");
-            Product product=new Product();
+        while(productData != null) {
+            String[] split = productData.split(";");
+            Product product = new Product();
             product.setId(Integer.parseInt(split[0]))
                     .setName(split[1])
                     .setMaxRetailPrice(Integer.parseInt(split[2]))
@@ -37,13 +27,10 @@ public class CsvParser {
                     .setRating(Integer.parseInt(split[5]))
                     .setCategory(split[6])
                     .setCompany(split[7])
-                    .setManufacturedYear(Integer.parseInt(split[8]))
-                products.add(Product);
-            productData=
-
-
+                    .setManufacturedYear(Integer.parseInt(split[8]));
+            products.add(product);
+            productData = br.readLine();
+        }
+        return products;
         }
     }
-
-
-}
