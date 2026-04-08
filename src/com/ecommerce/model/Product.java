@@ -2,7 +2,7 @@ package com.ecommerce.model;
 
 import java.util.Objects;
 
-public class Product {
+public class Product implements Comparable<Product> {
     private int id;
     private String name;
     private int maxRetailPrice;
@@ -83,7 +83,7 @@ public class Product {
         return category;
     }
 
-    public  Product setCategory(String category) {
+    public Product setCategory(String category) {
         this.category = category;
         return this;
     }
@@ -97,31 +97,24 @@ public class Product {
         return this;
     }
 
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Product product = (Product) o;
-        return id == product.id && maxRetailPrice == product.maxRetailPrice && Float.compare(discountPercentage, product.discountPercentage) == 0 && rating == product.rating && isAvailable == product.isAvailable && manufacturedYear == product.manufacturedYear && Objects.equals(name, product.name) && Objects.equals(company, product.company) && Objects.equals(category, product.category);
+        return id == product.id && maxRetailPrice == product.maxRetailPrice && Float.compare(discountPercentage, product.discountPercentage) == 0 && rating == product.rating && isAvailable == product.isAvailable && Objects.equals(name, product.name);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, maxRetailPrice, discountPercentage, rating, isAvailable, company, category, manufacturedYear);
+        return Objects.hash(id, name, maxRetailPrice, discountPercentage, rating, isAvailable);
+    }
+
+    public String toString() {
+        return "Product{" + "id=" + id + ", name=" + name + ", maxRetailPrice=" + maxRetailPrice + ", discountPercentage=" + discountPercentage + ", rating=" + rating + ", isAvailable=" + isAvailable + '}';
     }
 
     @Override
-    public String toString() {
-        return "Product{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", maxRetailPrice=" + maxRetailPrice +
-                ", discountPercentage=" + discountPercentage +
-                ", rating=" + rating +
-                ", isAvailable=" + isAvailable +
-                ", company='" + company + '\'' +
-                ", category='" + category + '\'' +
-                ", manufacturedYear=" + manufacturedYear +
-                '}';
+    public int compareTo(Product o) {
+        return 0;
     }
 }
