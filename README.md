@@ -1,6 +1,6 @@
 # 🛒 Java E-Commerce Console Application
 
-![Java](https://img.shields.io/badge/Java-17-orange)
+![Java](https://img.shields.io/badge/Java-25-orange)
 ![Project](https://img.shields.io/badge/Project-Core%20Java-blue)
 ![Architecture](https://img.shields.io/badge/Architecture-Layered-green)
 
@@ -110,7 +110,7 @@ src/main/resources/
 
 # 🛠 Technologies Used
 
-- ☕ Java 17+
+- ☕ Java 25
 - 🧠 Core Java
 - 📚 Collections Framework
 - 🌊 Streams API
@@ -196,9 +196,3 @@ Main.java
 # 👨‍💻 Author
 
 Developed by **Saddala Yogesh**
-
----
-
-# ⭐ Support
-
-If you like this project, give it a ⭐ on GitHub!
